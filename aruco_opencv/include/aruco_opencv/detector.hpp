@@ -34,7 +34,6 @@
 #else
 #include <opencv2/aruco.hpp>
 #endif
-
 #include <opencv2/core.hpp>
 
 #include "rclcpp/rclcpp.hpp"

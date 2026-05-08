@@ -2,7 +2,7 @@
 Changelog for package aruco_opencv
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-2.4.1-jetson.1 (2026-05-08)
+2.4.2-jetson.1 (2026-05-08)
 ----------------------------
 * feat: Add OpenCV 4.8 compatibility for NVIDIA Jetson (ROS 2 Humble)
 
@@ -15,6 +15,11 @@ Changelog for package aruco_opencv
   * Fix: move ``update_dynamic_parameters`` call before ``return`` in ``callback_on_set_parameters``
 
 * Contributors: Ippei Samejima
+
+2.4.2 (2026-04-27)
+------------------
+* Add support for camera with bgra8 encoding (`#65 <https://github.com/fictionlab/ros_aruco_opencv/issues/65>`_)
+* Contributors: Hubert, Błażej Sowa
 
 2.4.1 (2025-12-13)
 ------------------
