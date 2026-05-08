@@ -1,4 +1,5 @@
 // Copyright 2022-2025 Fictionlab sp. z o.o.
+// Copyright 2026 Ippei Samejima
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal

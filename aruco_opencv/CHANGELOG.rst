@@ -2,6 +2,20 @@
 Changelog for package aruco_opencv
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.4.1-jetson.1 (2026-05-08)
+----------------------------
+* feat: Add OpenCV 4.8 compatibility for NVIDIA Jetson (ROS 2 Humble)
+
+  * Add version-conditional includes for new ArUco API (``opencv2/objdetect/``)
+  * Use ``cv::aruco::ArucoDetector`` for marker detection on OpenCV >= 4.7
+  * Use ``board->matchImagePoints()`` + ``cv::solvePnP()`` for board pose estimation on OpenCV >= 4.7
+  * Replace ``cv_bridge/cv_bridge.hpp`` with ``cv_bridge/cv_bridge.h`` for Humble compatibility
+  * Replace ``tf2/convert.hpp`` with ``tf2/convert.h`` for Humble compatibility
+  * Remove ``add_post_set_parameters_callback`` (not available in Humble)
+  * Fix: move ``update_dynamic_parameters`` call before ``return`` in ``callback_on_set_parameters``
+
+* Contributors: Ippei Samejima
+
 2.4.1 (2025-12-13)
 ------------------
 * fix: Resolve redeclaration of IDs in make_grid_board function (`#62 <https://github.com/fictionlab/ros_aruco_opencv/issues/62>`_) (`#63 <https://github.com/fictionlab/ros_aruco_opencv/issues/63>`_)

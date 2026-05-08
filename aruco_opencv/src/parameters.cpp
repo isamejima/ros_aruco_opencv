@@ -1,4 +1,5 @@
 // Copyright 2025 Fictionlab sp. z o.o.
+// Copyright 2026 Ippei Samejima
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -24,8 +25,6 @@
 #include <string>
 #include <vector>
 
-//original
-//#include <opencv2/aruco.hpp>
 #include <opencv2/core/version.hpp>
 #if CV_VERSION_MAJOR > 4 || (CV_VERSION_MAJOR == 4 && CV_VERSION_MINOR >= 7)
 #include <opencv2/objdetect/aruco_detector.hpp>

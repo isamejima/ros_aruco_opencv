@@ -1,4 +1,5 @@
 // Copyright 2022-2025 Fictionlab sp. z o.o.
+// Copyright 2026 Ippei Samejima
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy
 // of this software and associated documentation files (the "Software"), to deal
@@ -284,13 +285,15 @@ protected:
     result = validate_detector_parameters(parameters);
     if (!result.successful) {
       RCLCPP_ERROR_STREAM(get_logger(), result.reason);
+      return result;
     }
-    return result;
 
     update_dynamic_parameters(*this, parameters, detector_params_, aruco_parameters_);
 
     detector_->set_detector_parameters(detector_params_);
     detector_->set_aruco_parameters(aruco_parameters_);
+
+    return result;
   }
 
   void load_boards()

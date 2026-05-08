@@ -2,6 +2,11 @@
 Changelog for package aruco_opencv_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.4.1-jetson.1 (2026-05-08)
+----------------------------
+* Version bump in sync with aruco_opencv 2.4.1-jetson.1
+* Contributors: Ippei Samejima
+
 2.4.1 (2025-12-13)
 ------------------
 

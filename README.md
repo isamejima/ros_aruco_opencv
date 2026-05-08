@@ -1,5 +1,9 @@
 # ROS wrapper for ArUco Opencv module
 
+> **Note:** This is a fork of [fictionlab/ros_aruco_opencv](https://github.com/fictionlab/ros_aruco_opencv),
+> modified to support OpenCV 4.8 on NVIDIA Jetson (ROS 2 Humble).
+> See [CHANGELOG](aruco_opencv/CHANGELOG.rst) for details.
+
 ## Quick start
 1. Prepare the camera topics.
 
