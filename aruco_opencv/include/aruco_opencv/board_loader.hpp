@@ -24,7 +24,14 @@
 #include <vector>
 #include <utility>
 
+#include <opencv2/core/version.hpp>
+#if CV_VERSION_MAJOR > 4 || (CV_VERSION_MAJOR == 4 && CV_VERSION_MINOR >= 7)
+#include <opencv2/objdetect/aruco_detector.hpp>
+#include <opencv2/objdetect/aruco_dictionary.hpp>
+#include <opencv2/objdetect/aruco_board.hpp>
+#else
 #include <opencv2/aruco.hpp>
+#endif
 
 namespace aruco_opencv
 {
@@ -40,7 +47,8 @@ struct BoardDescription
   int first_id;
 };
 
-class BoardLoader {
+class BoardLoader
+{
 public:
   static bool load_from_file(
     const std::string & path,

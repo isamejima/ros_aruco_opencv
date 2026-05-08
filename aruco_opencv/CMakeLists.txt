@@ -10,7 +10,14 @@ find_package(cv_bridge REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(image_transport REQUIRED)
-find_package(OpenCV ${OpenCV_VERSION} REQUIRED COMPONENTS aruco)
+find_package(OpenCV REQUIRED)
+if(OpenCV_VERSION VERSION_GREATER_EQUAL "4.7.0")
+  # OpenCV 4.7.0以降では、arucoモジュールがobjdetectモジュールに統合されたため、リンクするライブラリを変更
+  # RobotsのJetsonでOpenCV 4.8を使用しているため、こちらの条件を追加
+  set(ARUCO_OPENCV_LINK_LIB opencv_objdetect)
+else()
+  set(ARUCO_OPENCV_LINK_LIB opencv_aruco)
+endif()
 find_package(yaml-cpp REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED
@@ -20,17 +27,19 @@ add_library(${PROJECT_NAME} SHARED
   src/parameters.cpp
   src/utils.cpp
 )
-target_link_libraries(${PROJECT_NAME} PUBLIC
+target_link_libraries(${PROJECT_NAME}
   rclcpp::rclcpp
   rclcpp_lifecycle::rclcpp_lifecycle
   rclcpp_components::component
   tf2_ros::tf2_ros
   tf2_geometry_msgs::tf2_geometry_msgs
   image_transport::image_transport
-  opencv_aruco
+  ${ARUCO_OPENCV_LINK_LIB}
   ${YAML_CPP_LIBRARIES}
-  ${aruco_opencv_msgs_TARGETS}
-  cv_bridge::cv_bridge
+)
+ament_target_dependencies(${PROJECT_NAME}
+  aruco_opencv_msgs
+  cv_bridge
 )
 target_include_directories(${PROJECT_NAME}
   PRIVATE
