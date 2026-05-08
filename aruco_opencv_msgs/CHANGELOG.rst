@@ -2,9 +2,14 @@
 Changelog for package aruco_opencv_msgs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-2.4.2-jetson.1 (2026-05-08)
+.. note::
+  Version convention for this fork: ``MAJOR.MINOR.PATCH`` where
+  PATCH = <upstream 1 digit> + <fork-specific 2 digits>.
+  e.g. ``2.4.101`` = upstream ``2.4.1``, fork patch ``01``.
+
+2.4.101 (2026-05-08)
 ----------------------------
-* Version bump in sync with aruco_opencv 2.4.2-jetson.1
+* Version bump in sync with aruco_opencv 2.4.101
 * Contributors: Ippei Samejima
 
 2.4.2 (2026-04-27)

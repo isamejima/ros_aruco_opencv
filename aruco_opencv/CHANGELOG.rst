@@ -2,7 +2,12 @@
 Changelog for package aruco_opencv
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-2.4.2-jetson.1 (2026-05-08)
+.. note::
+  Version convention for this fork: ``MAJOR.MINOR.PATCH`` where
+  PATCH = <upstream 1 digit> + <fork-specific 2 digits>.
+  e.g. ``2.4.101`` = upstream ``2.4.1``, fork patch ``01``.
+
+2.4.101 (2026-05-08)
 ----------------------------
 * feat: Add OpenCV 4.8 compatibility for NVIDIA Jetson (ROS 2 Humble)
 
