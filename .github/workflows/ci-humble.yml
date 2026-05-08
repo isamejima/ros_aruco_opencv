@@ -12,6 +12,9 @@ on:
 env:
  ROS_DISTRO: humble
 
+permissions:
+  contents: read
+
 jobs:
   industrial_ci:
     runs-on: ubuntu-latest
